@@ -19,18 +19,17 @@ public unsafe partial class SeymourModule : FhModule {
             seymour_gear_names[i] = (nint)name_ptr;
         }
     }
-    private ushort* _NkSeymourLegend = FhUtil.ptr_at<ushort>(0x00886D80);
-
+    private ushort* p_NkSeymourLegend = FhUtil.ptr_at<ushort>(0x00886D80);
 
 
     public override bool init(FhModContext mod_context, FileStream global_state_file) {
-        _NkSeymourLegend[0] = 0x8019; // Break Damage Limit
-        _NkSeymourLegend[1] = 0x800F; // Triple Overdrive
-        _NkSeymourLegend[2] = 0x8006; // Magic Booster
-        _NkSeymourLegend[3] = 0x800D; // One MP Cost
+        p_NkSeymourLegend[0] = 0x8019; // Break Damage Limit
+        p_NkSeymourLegend[1] = 0x800F; // Triple Overdrive
+        p_NkSeymourLegend[2] = 0x8006; // Magic Booster
+        p_NkSeymourLegend[3] = 0x800D; // One MP Cost
 
-        return FhXCall.AtelFn_Std_171_RetI         .hook(this, h_AtelFn_Std_171_RetI_fillPartyMemberHp)
-            && FhXCall.AtelFn_Std_172_RetI         .hook(this, h_AtelFn_Std_172_RetI_fillPartyMemberMp)
+        return FhXCall.AtelFn_Std_171_RetI         .hook(this, h_FillPartyMemberHp)
+            && FhXCall.AtelFn_Std_172_RetI         .hook(this, h_FillPartyMemberMp)
             && FhGCall.AtelPushMember              .hook(this, h_AtelPushMember)
             && FhGCall.AtelPopMember               .hook(this, h_AtelPopMember)
             && FhXCall.MsSetSaveStartGame          .hook(this, h_MsSetSaveStartGame)
@@ -67,7 +66,7 @@ public unsafe partial class SeymourModule : FhModule {
     public override void save_local_state(FileStream local_state_file)                                     { }
 
     // If Kimahri gets restored, so does Seymour
-    int h_AtelFn_Std_171_RetI_fillPartyMemberHp(AtelBasicWorker* work, int* storage, AtelStack* stack) {
+    int h_FillPartyMemberHp(AtelBasicWorker* work, int* storage, AtelStack* stack) {
         int ply_id;
         PlySave* ply_save;
         PlySave* seymour;
@@ -87,7 +86,7 @@ public unsafe partial class SeymourModule : FhModule {
         return (int)ply_save->max_hp;
     }
 
-    int h_AtelFn_Std_172_RetI_fillPartyMemberMp(AtelBasicWorker* work, int* storage, AtelStack* stack) {
+    int h_FillPartyMemberMp(AtelBasicWorker* work, int* storage, AtelStack* stack) {
         int ply_id;
         PlySave* ply_save;
         PlySave* seymour;
@@ -135,7 +134,7 @@ public unsafe partial class SeymourModule : FhModule {
             iVar6 = iVar6 + -1;
         } while (iVar6 != 0);
         ply_id = 0;
-        *(int*)&pSVar2->atel_push_party = 0;
+        *(uint*)&pSVar2->atel_push_party = 0;
         uVar7 = 1;
         do {
             uVar3 = FhXCall.MsGetSavePlyJoin.fnptr!((byte)ply_id);

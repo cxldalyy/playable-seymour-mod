@@ -3,41 +3,34 @@
 namespace Fahrenheit.Mods.Seymour;
 
 public unsafe partial class SeymourModule : FhModule {
-    private byte*  p_toMenuNamePltNextH      => FhUtil.ptr_at<byte >(0x021D1670);
-    private byte*  p_toMenuComPltNextH       => FhUtil.ptr_at<byte >(0x021D1640);
-    private short* p_DAT_01471678            => FhUtil.ptr_at<short>(0x01471678);
-    private byte*  p_DAT_00c56870            => FhUtil.ptr_at<byte >(0x00c56870);
-    private byte*  p_INT_0147154c            => FhUtil.ptr_at<byte >(0x0147154C);
-    private int    TkMenuMainExchangePlayer1 => FhUtil.get_at<int  >(0x0147155C);
-    private int    TkMenuMainExchangePlayer2 => FhUtil.get_at<int  >(0x01471560);
+    private short* p_DAT_01471678              => FhUtil.ptr_at<short>(0x01471678);
+    private byte*  p_INT_0147154c              => FhUtil.ptr_at<byte >(0x0147154C);
+    private int      TkMenuMainExchangePlayer1 => FhUtil.get_at<int  >(0x0147155C);
+    private int      TkMenuMainExchangePlayer2 => FhUtil.get_at<int  >(0x01471560);
 
     private int TkFont_a => FhUtil.get_at<int>(0x01FCC470);
     private int TkFont_b => FhUtil.get_at<int>(0x01FCC468);
     private int TkFont_g => FhUtil.get_at<int>(0x01FCC460);
     private int TkFont_r => FhUtil.get_at<int>(0x01FCC458);
 
-    private        int*  p_DAT_01469f24 => FhUtil.ptr_at<int >(0x01469F24);
-    private        int*  p_DAT_01469f20 => FhUtil.ptr_at<int >(0x01469F20);
-    private        byte* p_DAT_01469f2a => FhUtil.ptr_at<byte>(0x01469F2A);
+    private int*  p_DAT_01469f24 => FhUtil.ptr_at<int >(0x01469F24);
+    private int*  p_DAT_01469f20 => FhUtil.ptr_at<int >(0x01469F20);
+    private byte* p_DAT_01469f2a => FhUtil.ptr_at<byte>(0x01469F2A);
+
     private static byte* textString;
-
-
-
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    public delegate void updateMenu(IntPtr menu);
-
 
     private uint DAT_0146aba0   => FhUtil.get_at<uint>(0x0146ABA0);
     private int* p_DAT_0146ab1c => FhUtil.ptr_at<int >(0x0146AB1C);
     private int* p_DAT_0146aba8 => FhUtil.ptr_at<int >(0x0146ABA8);
+
     private TkMenuItemData* p_TkMenuItemData_ARRAY_01597770 => FhUtil.ptr_at<TkMenuItemData>(0x01197770);
+
     [StructLayout(LayoutKind.Sequential)]
     public struct TkMenuItemData {
         public ushort item_id;
         public byte count;
         public byte field2_0x3;
     }
-
 
 
     // Pause Menu
@@ -62,7 +55,7 @@ public unsafe partial class SeymourModule : FhModule {
         float fVar18;
         float* pfVar19;
         float fVar20;
-        byte* puVar21;
+        uint puVar21;
         uint uVar22;
         uint color_end;
         float local_54;
@@ -93,8 +86,6 @@ public unsafe partial class SeymourModule : FhModule {
         FhXCall.TOMenuOpenPktBuffTmp.fnptr!();
         fVar7 = FhXCall.graphicUiRemapX2.fnptr!(145.0f);
         FhXCall.TODrawMenuBG.fnptr!();
-        *p_toMenuNamePltNextH = 0x2c;
-        *p_toMenuComPltNextH = 0x20;
         local_24 = 0.0f;
         if (0 < iVar2) {
             do {
@@ -117,7 +108,7 @@ public unsafe partial class SeymourModule : FhModule {
                     }
                     else {
                         fVar11 = local_24 * 86.0f + 72.0f;
-                        fVar8 = local_24 * 86.0f + 0.0f;
+                        fVar8 = local_24 * 86.0f;
                     }
                     fVar20 = 1109.0f;
                     fVar15 = 0.0f;
@@ -131,8 +122,8 @@ public unsafe partial class SeymourModule : FhModule {
                     iVar3 = (int)FhXCall.FUN_004a9b70.fnptr!();
                     if ((int)fVar13 < iVar3) { // Draw animated texture for frontline members
                         uVar22 = 0x1ac56870;
-                        puVar21 = p_DAT_00c56870;
-                        fVar8 = fVar13 + 1 * 64.0f;
+                        puVar21 = 0x00c56870;
+                        fVar8 = (fVar13 + 1) * 64.0f;
                         local_24 = (float)local_34;
                         uVar17 = -20.0f;
                         uVar16 = 50.0f;
@@ -143,7 +134,7 @@ public unsafe partial class SeymourModule : FhModule {
                         fVar11 = FhXCall.graphicUiRemapY2.fnptr!(64.0f);
                         fVar12 = FhXCall.graphicUiRemapX2.fnptr!(250.0f);
                         FhXCall.DrawWaterWaveShapeC2.fnptr!(local_24, local_28, fVar12, fVar11, uVar14, fVar8, fVar9, fVar10, uVar16, uVar17, (uint)puVar21, uVar22);
-                        puVar21 = p_DAT_00c56870;
+                        puVar21 = 0x00c56870;
                         uVar22 = 0x1ac56870;
                         uVar17 = -20.0f;
                         uVar16 = 50.0f;
@@ -157,7 +148,7 @@ public unsafe partial class SeymourModule : FhModule {
                         fVar10 = FhXCall.graphicUiRemapX2.fnptr!(250.0f);
                         FhXCall.DrawWaterWaveShapeC2.fnptr!(fVar10 + (float)local_34, fVar8, fVar9, fVar12, uVar14, fVar11, fVar15, fVar20, uVar16, uVar17, uVar22, (uint)puVar21);
                         uVar22 = 0x33c56870;
-                        puVar21 = p_DAT_00c56870;
+                        puVar21 = 0x00c56870;
                         uVar17 = -10.0f;
                         uVar16 = -80.0f;
                         fVar10 = 64.0f;
@@ -167,7 +158,7 @@ public unsafe partial class SeymourModule : FhModule {
                         fVar11 = FhXCall.graphicUiRemapY2.fnptr!(64.0f);
                         fVar12 = FhXCall.graphicUiRemapX2.fnptr!(250.0f);
                         FhXCall.DrawWaterWaveShapeC2.fnptr!(local_24, local_28, fVar12, fVar11, uVar14, fVar8, fVar9, fVar10, uVar16, uVar17, (uint)puVar21, uVar22);
-                        puVar21 = p_DAT_00c56870;
+                        puVar21 = 0x00c56870;
                         uVar22 = 0x33c56870;
                         uVar17 = -10.0f;
                         uVar16 = -80.0f;
@@ -312,8 +303,8 @@ public unsafe partial class SeymourModule : FhModule {
                 local_24 = (int)fVar13 + 1;
             } while ((int)local_24 < iVar2);
         }
-        uVar22 = 0x40ffffff;
-        uVar4 = 0xffffff;
+        uVar22 = 0x40FFFFFF;
+        uVar4 = 0xFFFFFF;
         fVar13 = FhXCall.graphicUiRemapY2.fnptr!(32.0f);
         fVar8 = FhXCall.graphicUiRemapX2.fnptr!(600.0f);
         fVar11 = FhXCall.graphicUiRemapY2.fnptr!(870.0f);
@@ -326,8 +317,8 @@ public unsafe partial class SeymourModule : FhModule {
         fVar12 = FhXCall.graphicUiRemapX2.fnptr!(145.0f);
         FhXCall.FUN_004c0a20.fnptr!(fVar12, fVar11, fVar8, fVar13, iVar2);
         uVar4 = (uint)FhXCall.FUN_004a9c50.fnptr!();
-        color_end = 0xffffff;
-        uVar22 = 0x40ffffff;
+        color_end = 0xFFFFFF;
+        uVar22 = 0x40FFFFFF;
         iVar2 = ((uVar4 & 1) != 0) ? 37 : 1;
         fVar13 = FhXCall.graphicUiRemapY2.fnptr!(32.0f);
         fVar8 = FhXCall.graphicUiRemapX2.fnptr!(325.0f);
@@ -415,14 +406,12 @@ public unsafe partial class SeymourModule : FhModule {
                 return;
             }
             else {
-                if (param_1 == 6)
-                {
+                if (param_1 == 6) {
                     iVar5 = FhXCall.AtelGetAlbhedRikku.fnptr!();
                     if (iVar5 == 1) param_1 = 7;
                 }
                 uVar7 = param_1 & 0x80000003;
-                if ((int)uVar7 < 0)
-                {
+                if ((int)uVar7 < 0) {
                     uVar7 = (uVar7 - 1 | 0xfffffffc) + 1;
                 }
             }
@@ -447,7 +436,7 @@ public unsafe partial class SeymourModule : FhModule {
             graphicDrawUIElement.fnptr!(&local_a0, local_a4, 1, 0, 0);
             return;
         }
-        pcVar6 = FhXCall.TOGetShapTextureName.fnptr!(0x2ed4); // face_sum
+        pcVar6 = FhXCall.TOGetShapTextureName.fnptr!(0x2ed4); // face_smn
         FhXCall.TOGetImageWH.fnptr!(0x2ed4, &local_ac, &local_b0);
         local_a0.floats0[0] = param_2;
         local_a0.floats0[1] = param_3;
@@ -490,7 +479,7 @@ public unsafe partial class SeymourModule : FhModule {
         float uVar14;
         float* pfVar15;
         float fVar16;
-        byte* puVar17;
+        uint puVar17;
         uint uVar18;
         float local_2c;
         double local_28;
@@ -538,15 +527,15 @@ public unsafe partial class SeymourModule : FhModule {
         }
         else {
             fVar4 = param_1 * 86.0f + 72.0f;
-            fVar7 = param_1 * 86.0f + 0.0f;
+            fVar7 = param_1 * 86.0f;
         }
-        fVar16 = 1110.0f;
+        fVar16 = 1109.0f;
         fVar11 = 0.0f;
         fVar5 = FhXCall.graphicUiRemapY2.fnptr!(72.0f);
-        fVar6 = FhXCall.graphicUiRemapX2.fnptr!(1110.0f);
+        fVar6 = FhXCall.graphicUiRemapX2.fnptr!(1109.0f);
         FhXCall.TOMkpShapeXYWHUV.fnptr!(-3, local_c, local_8, fVar6, fVar5, fVar11, fVar7, fVar16, fVar4);
         uVar18 = 0x1ac56870;
-        puVar17 = p_DAT_00c56870;
+        puVar17 = 0x00c56870;
         fVar4 = (param_1 + 1) * 64.0f;
         uVar14 = -20.0f;
         uVar12 = 50.0f;
@@ -557,7 +546,7 @@ public unsafe partial class SeymourModule : FhModule {
         fVar5 = FhXCall.graphicUiRemapY2.fnptr!(64.0f);
         fVar6 = FhXCall.graphicUiRemapX2.fnptr!(250.0f);
         FhXCall.DrawWaterWaveShapeC2.fnptr!(local_c, local_8, fVar6, fVar5, uVar8, fVar7, fVar11, fVar16, uVar12, uVar14, (uint)puVar17, uVar18);
-        puVar17 = p_DAT_00c56870;
+        puVar17 = 0x00c56870;
         uVar18 = 0x1ac56870;
         uVar14 = -20.0f;
         uVar12 = 50.0f;
@@ -572,7 +561,7 @@ public unsafe partial class SeymourModule : FhModule {
         local_28 = (double)(fVar16 + local_c);
         FhXCall.DrawWaterWaveShapeC2.fnptr!(fVar16 + local_c, fVar7, fVar11, fVar6, uVar8, fVar5, fVar9, fVar10, uVar12, uVar14, uVar18, (uint)puVar17);
         uVar18 = 0x33c56870;
-        puVar17 = p_DAT_00c56870;
+        puVar17 = 0x00c56870;
         uVar14 = -10.0f;
         uVar12 = -80.0f;
         fVar16 = 64.0f;
@@ -582,7 +571,7 @@ public unsafe partial class SeymourModule : FhModule {
         fVar5 = FhXCall.graphicUiRemapY2.fnptr!(64.0f);
         fVar6 = FhXCall.graphicUiRemapX2.fnptr!(250.0f);
         FhXCall.DrawWaterWaveShapeC2.fnptr!(local_c, local_8, fVar6, fVar5, uVar8, fVar7, fVar11, fVar16, uVar12, uVar14, (uint)puVar17, uVar18);
-        puVar17 = p_DAT_00c56870;
+        puVar17 = 0x00c56870;
         uVar18 = 0x33c56870;
         uVar14 = -10.0f;
         uVar12 = -80.0f;
@@ -836,7 +825,7 @@ public unsafe partial class SeymourModule : FhModule {
         ushort* param_1_00 = (ushort*)param_1;
         ref_model_id = (ushort*)0x0;
         hiragana = FhXCall.MsGetSaveConfigHiragana.fnptr!();
-        pbVar1 = (byte*)FhXCall.MsWeaponName.fnptr!(*param_1_00, (byte)param_1_00[2], hiragana, ref_model_id);
+        pbVar1 = FhXCall.MsWeaponName.fnptr!(*param_1_00, (byte)param_1_00[2], hiragana, ref_model_id);
         a = 0x80;
         chr_id = (byte)param_1_00[2];
         if (chr_id == 7) {
@@ -925,7 +914,7 @@ public unsafe partial class SeymourModule : FhModule {
         uint color;
         IntPtr func_addr;
 
-        uint param_1_00 = (uint)param_1;
+        nint param_1_00 = (nint)param_1;
         local_c = 0.0f;
         fVar2 = param_1_00;
         fVar12 = 0;
@@ -967,12 +956,12 @@ public unsafe partial class SeymourModule : FhModule {
                 fVar13 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
                 fVar16 = sVar1;
                 fVar16 = (local_10 * (fVar13 + fVar16)) / 0.1f - fVar16;
-                param_1_00 = (uint)(float)-sVar1;
+                param_1_00 = -sVar1;
                 local_14 = param_1_00;
                 fVar13 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
-                param_1_00 = (uint)fVar16;
+                param_1_00 = (nint)fVar16;
                 if ((param_1_00 <= fVar16) && fVar13 < fVar16) {
-                    param_1_00 = (uint)FhXCall.graphicUiRemapX2.fnptr!(154.0f);
+                    param_1_00 = (nint)FhXCall.graphicUiRemapX2.fnptr!(154.0f);
                 }
                 local_20 = (int)local_c;
                 local_1c = local_20 + 835.0f;
@@ -1157,9 +1146,8 @@ public unsafe partial class SeymourModule : FhModule {
         iVar6 = (int)*(float*)((int)fVar2 + 0x68);
         FhXCall.TOMakePktScissor.fnptr!(iVar6, iVar5, iVar10, iVar11);
         //(**(code**)((int)fVar2 + 0x88))(fVar2);
-        func_addr = Marshal.ReadIntPtr((IntPtr)fVar2, 0x88);
-        var updateMenu = Marshal.GetDelegateForFunctionPointer<updateMenu>(func_addr);
-        updateMenu((IntPtr)fVar2);
+        func_addr = Marshal.ReadIntPtr((int)fVar2, 0x88);
+        ((delegate* unmanaged[Cdecl]<void*, void>)func_addr)((void*)(int)fVar2);
         uVar31 = *(short*)((int)fVar2 + 0x40);
         local_20 = *(int*)((int)fVar2 + 0x24);
         local_10 = local_20;

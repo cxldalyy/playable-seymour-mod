@@ -197,7 +197,6 @@ public unsafe partial class SeymourModule : FhModule {
     private int g_eventId => FhUtil.get_at<int>(0x00EFBBF8);
 
 
-
     // Seymour Gear Names
     byte* h_MsWeaponName(ushort name_id, byte owner, [MarshalAs(UnmanagedType.Bool)] bool simplified, ushort* out_model_id) {
         if (owner != 7) {

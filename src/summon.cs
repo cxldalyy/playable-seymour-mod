@@ -8,7 +8,6 @@ public unsafe partial class SeymourModule : FhModule {
     private uint aeon = 0;
 
 
-
     // Extra24 command -> Summon
     int h_MsParseCommand(byte* param_1) {
         uint uVar13 = param_1[2];
