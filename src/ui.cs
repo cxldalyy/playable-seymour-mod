@@ -398,14 +398,18 @@ public unsafe partial class SeymourModule : FhModule {
                 local_a0.floats0[1] = param_3;
                 local_a0.floats0[2] = uVar7 * 100 / local_ac;
                 local_a0.floats0[3] = (int)pcVar6 / local_b0;
-                local_a0.ints0[0] = (int)fVar4; local_a0.ints0[1] = (int)fVar3;
-                local_a0.ints0[2] = (int)fVar2; local_a0.ints0[3] = (int)fVar1;
+                local_a0.ints0[0] = (int)fVar4;
+                local_a0.ints0[1] = (int)fVar3;
+                local_a0.ints0[2] = (int)fVar2;
+                local_a0.ints0[3] = (int)fVar1;
                 local_a0.floats1[0] = param_4 + param_2;
                 local_a0.floats1[1] = param_5 + param_3;
                 local_a0.floats1[2] = (uVar7 * 100 + 100) / local_ac;
                 local_a0.floats1[3] = ((int)pcVar6 + 100) / local_b0;
-                local_a0.ints1[0] = (int)fVar4; local_a0.ints1[1] = (int)fVar3;
-                local_a0.ints1[2] = (int)fVar2; local_a0.ints1[3] = (int)fVar1;
+                local_a0.ints1[0] = (int)fVar4;
+                local_a0.ints1[1] = (int)fVar3;
+                local_a0.ints1[2] = (int)fVar2;
+                local_a0.ints1[3] = (int)fVar1;
                 graphicDrawUIElement.fnptr!(&local_a0, local_a4, 1, 0, 0);
                 return;
             }
@@ -1347,7 +1351,7 @@ public unsafe partial class SeymourModule : FhModule {
         if (7 < DAT_0146aba0) {
             return;
         }
-        pvVar1 = TkMn2GetExcelData.fnptr!(*p_DAT_0146ab1c, (ExcelDataFile*)*(nint*)p_DAT_0146aba8);
+        pvVar1 = TkMn2GetExcelData.fnptr!(*p_DAT_0146ab1c, (ExcelDataFile*)p_DAT_0146aba8);
         if (param_2 == 0) {
             pSVar2 = FhXCall.MsGetSaveWeapon.fnptr!(p_TkMenuItemData_ARRAY_01597770[*(short*)(param_1_00 + 0x48)].item_id, (nint)(&local_10));
         }

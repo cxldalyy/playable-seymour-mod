@@ -55,11 +55,6 @@ public unsafe partial class SeymourModule : FhModule {
         => new ( new FhCallLocation("FFX.exe", 0x3987F0) );
     [StructLayout(LayoutKind.Sequential, Size = 0x1C)]
     public struct SphereGridPlyParam {
-        [InlineArray(12)]
-        public struct AbilityMap {
-            private byte _data;
-        }
-
         public uint hp; // in multiples of 50
         public uint mp; // in multiples of 5
         public byte strength;

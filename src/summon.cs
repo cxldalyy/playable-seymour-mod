@@ -150,7 +150,7 @@ public unsafe partial class SeymourModule : FhModule {
         save_param_00[5] = Globals.save_data->ply_saves[chr_id].base_luck;
         save_param_00[6] = Globals.save_data->ply_saves[chr_id].base_evasion;
         save_param_00[7] = Globals.save_data->ply_saves[chr_id].base_accuracy;
-        if (pMVar1 != (SphereGridPlyParam*)0x0) {
+        if (pMVar1 != (SphereGridPlyParam*)0) {
             save_param_00[8] = save_param_00[8] + pMVar1->hp * 0x32;
             save_param_00[9] = save_param_00[9] + pMVar1->mp * 5;
             *save_param_00 = *save_param_00 + pMVar1->strength;
