@@ -12,21 +12,22 @@ public unsafe partial class SeymourModule : FhModule {
 
         // TODO: Remove the IMPLICIT_CJK_EXTENSION flag once names are fully translated
         for (int i = 0; i < seymour_gear_names.Length; i++) {
-            ReadOnlySpan<byte> weapon_name_utf8 = Encoding.UTF8.GetBytes(_seymour_gear_names[i]);
-            int weapon_name_len = FhEncoding.compute_encode_buffer_size(weapon_name_utf8, flags: FhEncodingFlags.IMPLICIT_CJK_EXTENSION);
-            void* name_ptr = NativeMemory.AllocZeroed((nuint)weapon_name_len + 1);
-            _ = FhEncoding.encode(weapon_name_utf8, new(name_ptr, weapon_name_len), flags: FhEncodingFlags.IMPLICIT_CJK_EXTENSION);
+            ReadOnlySpan<byte> gear_name_utf8 = Encoding.UTF8.GetBytes(_seymour_gear_names[i]);
+            int gear_name_len = FhEncoding.compute_encode_buffer_size(gear_name_utf8, flags: FhEncodingFlags.IMPLICIT_CJK_EXTENSION);
+            void* name_ptr = NativeMemory.AllocZeroed((nuint)gear_name_len + 1);
+            _ = FhEncoding.encode(gear_name_utf8, new(name_ptr, gear_name_len), flags: FhEncodingFlags.IMPLICIT_CJK_EXTENSION);
             seymour_gear_names[i] = (nint)name_ptr;
         }
     }
-    private ushort* p_NkSeymourLegend = FhUtil.ptr_at<ushort>(0x00886D80);
+    private ushort* p_NkzSeymourLegend = FhUtil.ptr_at<ushort>(0x00886D80);
 
 
     public override bool init(FhModContext mod_context, FileStream global_state_file) {
-        p_NkSeymourLegend[0] = 0x8019; // Break Damage Limit
-        p_NkSeymourLegend[1] = 0x800F; // Triple Overdrive
-        p_NkSeymourLegend[2] = 0x8006; // Magic Booster
-        p_NkSeymourLegend[3] = 0x800D; // One MP Cost
+        // Set Seymour's Celestial Weapon abilities
+        p_NkzSeymourLegend[0] = 0x8019; // Break Damage Limit
+        p_NkzSeymourLegend[1] = 0x800F; // Triple Overdrive
+        p_NkzSeymourLegend[2] = 0x8006; // Magic Booster
+        p_NkzSeymourLegend[3] = 0x800D; // One MP Cost
 
         return FhXCall.AtelFn_Std_171_RetI         .hook(this, h_FillPartyMemberHp)
             && FhXCall.AtelFn_Std_172_RetI         .hook(this, h_FillPartyMemberMp)
@@ -65,7 +66,9 @@ public unsafe partial class SeymourModule : FhModule {
     public override void load_local_state(FileStream? local_state_file, FhLocalStateInfo local_state_info) { }
     public override void save_local_state(FileStream local_state_file)                                     { }
 
-    // If Kimahri gets restored, so does Seymour
+    /// <summary>
+    ///     Restores Seymour's HP whenever Kimahri's is restored.
+    /// </summary>
     int h_FillPartyMemberHp(AtelBasicWorker* work, int* storage, AtelStack* stack) {
         int ply_id;
         PlySave* ply_save;
@@ -86,6 +89,9 @@ public unsafe partial class SeymourModule : FhModule {
         return (int)ply_save->max_hp;
     }
 
+    /// <summary>
+    ///     Restores Seymour's MP whenever Kimahri's is restored.
+    /// </summary>
     int h_FillPartyMemberMp(AtelBasicWorker* work, int* storage, AtelStack* stack) {
         int ply_id;
         PlySave* ply_save;
@@ -104,7 +110,9 @@ public unsafe partial class SeymourModule : FhModule {
         return (int)ply_save->max_mp;
     }
 
-    // Save Party Lineup
+    /// <summary>
+    ///     Stores the party lineup.
+    /// </summary>
     byte h_AtelPushMember() {
         byte bVar1;
         SaveData* pSVar2;
@@ -148,7 +156,9 @@ public unsafe partial class SeymourModule : FhModule {
         return bVar1;
     }
 
-    // Restore Party Lineup
+    /// <summary>
+    ///     Restores the party lineup.
+    /// </summary>
     byte h_AtelPopMember() {
         byte bVar1;
         byte bVar2;
@@ -186,12 +196,15 @@ public unsafe partial class SeymourModule : FhModule {
         return bVar1;
     }
 
-    // On New Game, initialise Seymour
+    /// <summary>
+    ///     Initializes Seymour on a New Game.
+    /// </summary>
     void h_MsSetSaveStartGame() {
         FhXCall.MsSetSaveStartGame.chain_from(h_MsSetSaveStartGame).fnptr!();
 
-        Globals.save_data->ability_map_limit.has_extra_24 = true;
+        Globals.save_data->ability_map_limit.has_extra_24 = true; // Seymour's Summon
 
+        // Set gear base stats/abilities
         for (int i = 0; i < 200; i++) {
             Equipment* gear = &Globals.save_data->equipment[i];
             if (gear->exists && gear->owner == 7) {
@@ -238,16 +251,16 @@ public unsafe partial class SeymourModule : FhModule {
         seymour->limit_mode_ctr_sufferer = 65;
         seymour->limit_mode_ctr_daredevil = 150;
         seymour->limit_mode_ctr_loner = 30;
-        seymour->obtained_limit_modes = (OverdriveModeFlags)(uint)OverdriveModeFlags.STOIC;
+        seymour->obtained_limit_modes = OverdriveModeFlags.STOIC;
         FhXCall.MsSetSaveParam.fnptr!(7);
 
-        Command* requiem = (Command*)FhXCall.MsGetRomPlyCommand.fnptr!(0x30E3, (int*)0x0);
+        Command* requiem = (Command*)FhXCall.MsGetRomPlyCommand.fnptr!(0x30E3, (int*)0);
         requiem->is_piercing = true;
         requiem->flags_damage = 4; // Can Crit
         requiem->dmg_formula = 15; // Special MAG
         requiem->power = 45;
 
-        Command* extra24 = (Command*)FhXCall.MsGetRomPlyCommand.fnptr!(0x3130, (int*)0x0);
+        Command* extra24 = (Command*)FhXCall.MsGetRomPlyCommand.fnptr!(0x3130, (int*)0);
         extra24->name.standard.text_offset = 12487; // "Summon"
         extra24->desc.standard.text_offset = 12496; // "Summon an aeon."
         extra24->icon = 19;
@@ -263,7 +276,10 @@ public unsafe partial class SeymourModule : FhModule {
         extra24->limit_cost = 100;
     }
 
-    // Prevent Softlocks
+    /// <summary>
+    ///     Temporary.
+    ///     Prevents Seymour from using certain abilities that cause softlocks.
+    /// </summary>
     void h_MsBtlReadManage() {
         int old_state = Globals.Battle.btl->battle_state;
 

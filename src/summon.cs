@@ -8,25 +8,33 @@ public unsafe partial class SeymourModule : FhModule {
     private uint aeon = 0;
 
 
-    // Extra24 command -> Summon
+    /// <summary>
+    ///     Edits Extra24 (0x3130) into a secondary Summon command for Seymour.
+    /// </summary>
     int h_MsParseCommand(byte* param_1) {
-        uint uVar13 = param_1[2];
-        int iVar14 = (int)uVar13 * 0x10;
-        ushort* com_id = (ushort*)(param_1 + iVar14 + 8);
+        uint uVar13;
+        int iVar14;
+        ushort* com_id;
+        int result;
 
+        uVar13 = param_1[2];
+        iVar14 = (int)uVar13 * 0x10;
+        com_id = (ushort*)(param_1 + iVar14 + 8);
         if (*com_id == 0x3130) {
             *com_id = 0x3117;
-            int result = FhXCall.MsParseCommand.chain_from(h_MsParseCommand).fnptr!(param_1);
+            result = FhXCall.MsParseCommand.chain_from(h_MsParseCommand).fnptr!(param_1);
             *com_id = 0x3130;
             return result;
         }
         return FhXCall.MsParseCommand.chain_from(h_MsParseCommand).fnptr!(param_1);
     }
 
-    // Extra24 Summon Help text
+    /// <summary>
+    ///     Edits Seymour's Summon commands' Help text
+    ///     from "{AEON NAME}" to "Summon the aeon {AEON NAME}."
+    /// </summary>
     void h_TOBtlCtrlHelpWin() {
-        int window_id = *p_toBwNum;
-        BtlWindow* currentwindow = &Globals.Battle.windows[window_id];
+        BtlWindow* currentwindow = &Globals.Battle.windows[*p_toBwNum];
 
         if (currentwindow->window_command_id == 0x3130) {
             currentwindow->window_command_id = 0x3117;
@@ -37,48 +45,57 @@ public unsafe partial class SeymourModule : FhModule {
         FhXCall.TOBtlCtrlHelpWin.chain_from(h_TOBtlCtrlHelpWin).fnptr!();
     }
 
-    // Battle Summon List
+    /// <summary>
+    ///     Edits Yuna and Seymour's available aeons to Summon in battle.
+    /// </summary>
     ushort* h_TOGetSaveWindow(int chr_id, BtlWindowType window_type, int* out_length) {
-        if ((uint)window_type == 5) {
-            ushort* originallist = FhXCall.TOGetSaveWindow.chain_from(h_TOGetSaveWindow).fnptr!(chr_id, window_type, out_length);
-            Span<ushort> listSpan = new(originallist, *out_length);
-            if (chr_id == 1) {
-                if (!Globals.save_data->has_anima && listSpan.Contains<ushort>(PlySaveId.PC_ANIMA)) {
-                    int new_length = 0;
+        ushort* original_list;
+        Span<ushort> list_span;
+        int new_length;
+
+        if (window_type == BtlWindowType.Summon) {
+            original_list = FhXCall.TOGetSaveWindow.chain_from(h_TOGetSaveWindow).fnptr!(chr_id, window_type, out_length);
+            list_span = new(original_list, *out_length);
+            if (chr_id != 7) { // Remove Anima from Summon/Grand Summon until obtained at Baaj
+                if (!Globals.save_data->has_anima && list_span.Contains<ushort>(PlySaveId.PC_ANIMA)) {
+                    new_length = 0;
                     for (int i = 0; i < *out_length; i++) {
-                        if (listSpan[i] != PlySaveId.PC_ANIMA) {
-                            listSpan[new_length] = listSpan[i];
+                        if (list_span[i] != PlySaveId.PC_ANIMA) {
+                            list_span[new_length] = list_span[i];
                             new_length++;
                         }
                     }
                     for (int i = new_length; i < *out_length; i++) {
-                        listSpan[i] = 0xFFFF;
+                        list_span[i] = 0xFFFF;
                     }
                     *out_length = new_length;
                 }
-                return originallist;
+                return original_list;
             }
-            if (chr_id == 7) {
-                if (listSpan.Contains<ushort>(PlySaveId.PC_ANIMA)) {
-                    listSpan.Fill(0xFFFF);
-                    listSpan[0] = PlySaveId.PC_ANIMA;
+            if (chr_id == 7) { // Remove every aeon except Anima for Seymour
+                if (list_span.Contains<ushort>(PlySaveId.PC_ANIMA)) {
+                    list_span.Fill(0xFFFF);
+                    list_span[0] = PlySaveId.PC_ANIMA;
                     *out_length = 1;
-                    return originallist;
+                    return original_list;
                 }
                 else {
-                    listSpan.Fill(0xFFFF);
+                    list_span.Fill(0xFFFF);
                     *out_length = 0;
-                    return originallist;
+                    return original_list;
                 }
             }
             else {
-                return originallist;
+                return original_list;
             }
         }
         return FhXCall.TOGetSaveWindow.chain_from(h_TOGetSaveWindow).fnptr!(chr_id, window_type, out_length);
     }
 
-    // Overdrive Mode Menu
+    /// <summary>
+    ///     Removes Anima from Yuna's available aeons in the Party/Overdrive menu
+    ///     until she is obtained from Baaj as usual.
+    /// </summary>
     uint h_TkMenuSummonEnableMask() {
         if (FhXCall.TkMenuGetCurrentPlayer.fnptr!() == 1) {
             if (!Globals.save_data->has_anima) {
@@ -88,13 +105,18 @@ public unsafe partial class SeymourModule : FhModule {
         return FhXCall.TkMenuSummonEnableMask.chain_from(h_TkMenuSummonEnableMask).fnptr!();
     }
 
-    // Make Anima's stats scale with Seymour's
+    /// <summary>
+    ///     Forces Anima to scale with Seymour's stats.
+    /// </summary>
     void h_MsSetSaveParam(uint chr_id) {
         aeon = chr_id;
         FhXCall.MsSetSaveParam.chain_from(h_MsSetSaveParam).fnptr!(chr_id);
         aeon = 0;
     }
 
+    /// <summary>
+    ///     Forces Anima to scale with Seymour's stats.
+    /// </summary>
     void* h_MsGetChrAbilityMap(int chr_id, void* save_param) {
         SphereGridPlyParam* pMVar1;
 
@@ -106,10 +128,17 @@ public unsafe partial class SeymourModule : FhModule {
         save_param_00[8] = Globals.save_data->ply_saves[chr_id].base_hp;
         save_param_00[9] = Globals.save_data->ply_saves[chr_id].base_mp;
         if (chr_id == 7 && aeon == 0x0D) {
-            *save_param_00 = 0;
-            save_param_00[1] = 0;
-            // Removed Strength & Defense scalings - Anima was too overpowered with them
-            // when using Seymour's stats as a base.
+            if (!Globals.save_data->has_anima) {
+                *save_param_00 = 0;
+                save_param_00[1] = 0;
+                // Remove Strength & Defense scalings until unlocked.
+                // Anima was too overpowered with them early game
+                // when using Seymour's stats as a base.
+            }
+            else {
+                *save_param_00 = (uint)Globals.save_data->ply_saves[chr_id].base_strength / 2;
+                save_param_00[1] = (uint)Globals.save_data->ply_saves[chr_id].base_defense / 2;
+            }
         }
         else {
             *save_param_00 = Globals.save_data->ply_saves[chr_id].base_strength;

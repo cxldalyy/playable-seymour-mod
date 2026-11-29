@@ -3,7 +3,9 @@
 namespace Fahrenheit.Mods.Seymour;
 
 public unsafe partial class SeymourModule : FhModule {
-    // Aeons/Healer/Stoic/Comrade/Warrior
+    /// <summary>
+    ///     Allows Seymour to learn Healer/Comrade/Warrior.
+    /// </summary>
     int h_MsLimitTypeDamageCheck(int attacker_id, Chr* attacker, int target_id, Chr* target, int param_5, int param_6, int param_7) {
         int iVar1;
         int iVar2;
@@ -71,7 +73,9 @@ public unsafe partial class SeymourModule : FhModule {
         return iVar5;
     }
 
-    // Avenger/Slayer/Hero
+    /// <summary>
+    ///     Allows Seymour to learn Avenger/Slayer/Hero.
+    /// </summary>
     int h_MsLimitTypeDeathCheck(int attacker_id, Chr* attacker, int target_id, Chr* target) {
         int iVar1;
         Chr* chr;
@@ -113,6 +117,9 @@ public unsafe partial class SeymourModule : FhModule {
         return 0;
     }
 
+    /// <summary>
+    ///     Allows Seymour to learn Overdrive Modes.
+    /// </summary>
     int h_FUN_003b10c0(int chr_id, uint limit_mode, int param_3) {
         Chr* chr = FhXCall.MsGetChr.fnptr!(chr_id);
 
@@ -135,7 +142,9 @@ public unsafe partial class SeymourModule : FhModule {
         return 0;
     }
 
-    // Ally/Daredevil/Loner/Sufferer
+    /// <summary>
+    ///     Allows Seymour to learn Ally/Daredevil/Loner/Sufferer.
+    /// </summary>
     int h_MsLimitTypeTurnCheck(int chr_id, Chr* chr) {
         int chr_id_00;
         int iVar2;
@@ -198,7 +207,9 @@ public unsafe partial class SeymourModule : FhModule {
         return local_8 + 1;
     }
 
-    // Victor
+    /// <summary>
+    ///     Allows Seymour to learn Victor.
+    /// </summary>
     int h_MsLimitTypeWinCheck() {
         Chr* chr;
         int iVar1;

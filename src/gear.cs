@@ -197,7 +197,9 @@ public unsafe partial class SeymourModule : FhModule {
     private int g_eventId => FhUtil.get_at<int>(0x00EFBBF8);
 
 
-    // Seymour Gear Names
+    /// <summary>
+    ///     Assigns Seymour's gear unique names.
+    /// </summary>
     byte* h_MsWeaponName(ushort name_id, byte owner, [MarshalAs(UnmanagedType.Bool)] bool simplified, ushort* out_model_id) {
         if (owner != 7) {
             return FhXCall.MsWeaponName.chain_from(h_MsWeaponName).fnptr!(name_id, owner, simplified, out_model_id);
@@ -217,7 +219,10 @@ public unsafe partial class SeymourModule : FhModule {
         return (byte*)seymour_gear_names[gearid];
     }
 
-    // HP/MP Copying for Equip Menu
+    /// <summary>
+    ///     Ensures Seymour's HP/MP is correctly recalculated when
+    ///     changing gear.
+    /// </summary>
     void h_FUN_004cf830(void* param_1) {
         bool bVar1;
         int iVar2;
@@ -254,7 +259,9 @@ public unsafe partial class SeymourModule : FhModule {
         return;
     }
 
-    // Battle Results: Equipment Drops
+    /// <summary>
+    ///     Adds Seymour to the equipment drop calculations from battles.
+    /// </summary>
     int h_BattleRewards_AddGear(int chr_id, ChrLoot* loot, BtlRewardData* rewards) {
         bool bVar1;
         byte ply_id;
@@ -381,7 +388,9 @@ public unsafe partial class SeymourModule : FhModule {
         return 0;
     }
 
-    // Show Gear in Menus
+    /// <summary>
+    ///     Shows Seymour's equipment in the menus.
+    /// </summary>
     void h_MsChangeWeaponInvisible(int ply_id, bool enable) {
         Equipment* gear;
         int type;
@@ -408,7 +417,9 @@ public unsafe partial class SeymourModule : FhModule {
         return;
     }
 
-    // Sort Seymour's Gear in Inventory
+    /// <summary>
+    ///     Sorts Seymour's equipment.
+    /// </summary>
     void h_FUN_004c94e0() {
         int iVar1;
         Equipment* pEVar2;
@@ -432,6 +443,9 @@ public unsafe partial class SeymourModule : FhModule {
         return;
     }
 
+    /// <summary>
+    ///     Sorts Seymour's equipment.
+    /// </summary>
     void h_FUN_004c9bf0() {
         ushort uVar1;
         int iVar2;
@@ -445,7 +459,7 @@ public unsafe partial class SeymourModule : FhModule {
             do {
                 uVar1 = (ushort)character_gear_count[puVar3];
                 FhXCall.FUN_004c9c40.fnptr!(p_TkMenuItemData_ARRAY_01597770, iVar2, uVar1);
-                iVar2 = (int)(iVar2 + (uint)uVar1);
+                iVar2 = iVar2 + uVar1;
                 puVar3 = puVar3 + 1;
                 local_8 = local_8 + -1;
             } while (local_8 != 0);
@@ -453,6 +467,9 @@ public unsafe partial class SeymourModule : FhModule {
         return;
     }
 
+    /// <summary>
+    ///     Sorts Seymour's equipment.
+    /// </summary>
     int h_FUN_004c9fb0() {
         int iVar1;
         Equipment* pEVar2;
@@ -460,7 +477,7 @@ public unsafe partial class SeymourModule : FhModule {
         TkMenuItemData* pTVar4;
         int iVar5;
         int iVar6;
-        uint uVar7;
+        int uVar7;
         byte* local_424;
         int local_420;
         int local_41c;
@@ -485,7 +502,7 @@ public unsafe partial class SeymourModule : FhModule {
         uVar7 = 0;
         iVar3 = 0;
         do {
-            iVar5 = (int)((uint)character_gear_count[(int)(uVar7 * 2 + 1)] + (uint)character_gear_count[(int)(uVar7 * 2)]);
+            iVar5 = character_gear_count[uVar7 * 2 + 1] + character_gear_count[uVar7 * 2];
             iVar6 = 0;
             local_414 = iVar5 + iVar3;
             iVar1 = local_414 + -1;
@@ -513,19 +530,22 @@ public unsafe partial class SeymourModule : FhModule {
             uVar7 = uVar7 + 1;
             iVar3 = local_414;
             local_40c = (byte*)local_414;
-        } while ((int)uVar7 < 8);
+        } while (uVar7 < 8);
         return 1;
     }
 
+    /// <summary>
+    ///     Sorts Seymour's equipment.
+    /// </summary>
     int h_FUN_004ca1b0() {
         int iVar1;
         Equipment* pEVar2;
-        uint uVar3;
+        int uVar3;
         int iVar4;
         TkMenuItemData* pTVar5;
         byte* local_424;
         int local_420;
-        uint local_41c;
+        int local_41c;
         byte* local_418;
         int local_410;
         byte local_409;
@@ -549,8 +569,8 @@ public unsafe partial class SeymourModule : FhModule {
         do {
             weapon_count = character_gear_count[chr_id * 2];
             armor_count = character_gear_count[chr_id * 2 + 1];
-            uVar3 = (uint)weapon_count;
-            iVar1 = (int)(local_410 + -1 + uVar3);
+            uVar3 = weapon_count;
+            iVar1 = local_410 + -1 + uVar3;
             iVar4 = 0;
             if (uVar3 != 0) {
                 pTVar5 = p_TkMenuItemData_ARRAY_01597770 + local_410;
@@ -570,17 +590,20 @@ public unsafe partial class SeymourModule : FhModule {
                     }
                     iVar4 = iVar4 + 1;
                     pTVar5 = pTVar5 + 1;
-                } while (iVar4 < (int)uVar3);
+                } while (iVar4 < uVar3);
             }
-            local_410 = (int)(local_410 + armor_count + uVar3);
+            local_410 = local_410 + armor_count + uVar3;
             chr_id++;
         } while (chr_id < 8);
         return 1;
     }
 
-    // Show Seymour's Armor Model
+    /// <summary>
+    ///     Fixes Seymour's armor model being invisible.
+    /// </summary>
     bool h_FUN_00235a70(uint param_1) {
         ushort story_progress = FhXCall.getScenerioFlag.fnptr!();
+
         if (param_1 != 0x4068) {
             if (story_progress == 0x2e) {
                 if ((param_1 != 5) && (param_1 != 6) && (param_1 != 0x109b) && param_1 != 0x5001 && (param_1 != 0x5002)) {

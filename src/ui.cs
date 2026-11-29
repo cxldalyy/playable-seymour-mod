@@ -33,7 +33,9 @@ public unsafe partial class SeymourModule : FhModule {
     }
 
 
-    // Pause Menu
+    /// <summary>
+    ///     Party menu. Adjusted to include Seymour's position.
+    /// </summary>
     void h_TkMenuDrawMain(void* menu) {
         byte bVar1;
         int iVar2;
@@ -362,7 +364,9 @@ public unsafe partial class SeymourModule : FhModule {
         return;
     }
 
-    // Character Portraits
+    /// <summary>
+    ///     Displays character/aeon portraits + Seymour.
+    /// </summary>
     void h_FUN_004c0250(uint param_1, float param_2, float param_3, float param_4, float param_5) {
         float fVar1;
         float fVar2;
@@ -461,7 +465,9 @@ public unsafe partial class SeymourModule : FhModule {
         return;
     }
 
-    // Battle Results: AP Earned
+    /// <summary>
+    ///     AP Earned screen. Adjusted to include Seymour's position.
+    /// </summary>
     void h_FUN_004bc340(int param_1) {
         byte* name;
         int iVar2;
@@ -747,7 +753,9 @@ public unsafe partial class SeymourModule : FhModule {
         return;
     }
 
-    // Equipment Names + Icons for Swap/Discard, Equip & Customize Menus
+    /// <summary>
+    ///     Draws the correct equipment icons for Seymour.
+    /// </summary>
     void h_FUN_004e67f0(uint gear_idx, float x, float y, byte color_id) {
         Equipment* pSVar1;
         byte* pbVar2;
@@ -806,7 +814,9 @@ public unsafe partial class SeymourModule : FhModule {
         return;
     }
 
-    // Equipment Names + Icons for Shops & Inventory
+    /// <summary>
+    ///     Draws the correct equipment icons for Seymour.
+    /// </summary>
     void h_DrawCrossMenuIconWeaponName2(void* param_1, float x, float y, byte color_id) {
         bool hiragana;
         byte* pbVar1;
@@ -865,7 +875,9 @@ public unsafe partial class SeymourModule : FhModule {
         return;
     }
 
-    // Equipment Names + Icons for Battle Menus
+    /// <summary>
+    ///     Draws the correct equipment icons for Seymour.
+    /// </summary>
     int h_TOBtlDrawCommandWindow(void* param_1) {
         short sVar1;
         float fVar2;
@@ -914,20 +926,19 @@ public unsafe partial class SeymourModule : FhModule {
         uint color;
         IntPtr func_addr;
 
-        nint param_1_00 = (nint)param_1;
+        int param_1_00 = (int)param_1;
         local_c = 0.0f;
-        fVar2 = param_1_00;
         fVar12 = 0;
-        if (fVar12 < (double)*(float*)((int)param_1_00 + 0xdc)) {
+        if (fVar12 < (double)*(float*)(param_1_00 + 0xdc)) {
             fVar12 = (double)FhXCall.graphicGetTime.fnptr!();
-            fVar12 = fVar12 - (double)*(float*)((int)param_1_00 + 0xdc);
+            fVar12 = fVar12 - (double)*(float*)(param_1_00 + 0xdc);
         }
-        *(float*)((int)param_1_00 + 0xe0) = (float)fVar12;
-        local_10 = *(float*)((int)param_1_00 + 0xe0);
-        iVar11 = *(short*)((int)param_1_00 + 0x38);
-        local_28 = (Command*)((*(int*)((int)param_1_00 + 0x24) + -1 + iVar11) / iVar11 & 0xffff);
-        if (1 < *(short*)((int)param_1_00 + 0x38)) {
-            iVar10 = *(short*)((int)param_1_00 + 0x42) - *(short*)((int)param_1_00 + 0x40);
+        *(float*)(param_1_00 + 0xe0) = (float)fVar12;
+        local_10 = *(float*)(param_1_00 + 0xe0);
+        iVar11 = *(short*)(param_1_00 + 0x38);
+        local_28 = (Command*)((*(int*)(param_1_00 + 0x24) + -1 + iVar11) / iVar11 & 0xffff);
+        if (1 < *(short*)(param_1_00 + 0x38)) {
+            iVar10 = *(short*)(param_1_00 + 0x42) - *(short*)(param_1_00 + 0x40);
             if ((-1 < iVar10) && (iVar10 < iVar11 * 3)) {
                 FhXCall.graphicGetTime.fnptr!();
                 fVar12 = MathF.Cos((float)FhXCall.graphicGetTime.fnptr!());
@@ -941,27 +952,27 @@ public unsafe partial class SeymourModule : FhModule {
                 fVar19 = 1619.0f;
                 RVar30 = RVar4;
                 fVar13 = FhXCall.graphicUiRemapY2.fnptr!(50.0f);
-                fVar16 = *(short*)((int)param_1_00 + 0x62);
-                fVar14 = FhXCall.graphicUiRemapY2.fnptr!(((*(short*)((int)param_1_00 + 0x42) - *(short*)((int)param_1_00 + 0x40)) /
-                    *(short*)((int)param_1_00 + 0x38) * 0x34) + 835.0f);
+                fVar16 = *(short*)(param_1_00 + 0x62);
+                fVar14 = FhXCall.graphicUiRemapY2.fnptr!(((*(short*)(param_1_00 + 0x42) - *(short*)(param_1_00 + 0x40)) /
+                    *(short*)(param_1_00 + 0x38) * 0x34) + 835.0f);
                 fVar15 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
-                FhXCall.TOMkpShapeXYWHUVC2.fnptr!(0xffffffff, fVar15 + ((*(short*)((int)param_1_00 + 0x42) - *(short*)((int)param_1_00 + 0x40)) %
-                    *(short*)((int)param_1_00 + 0x38) * *(short*)((int)param_1_00 + 0x62)), fVar14, fVar16, fVar13, fVar19, fVar21, fVar24,
+                FhXCall.TOMkpShapeXYWHUVC2.fnptr!(0xffffffff, fVar15 + ((*(short*)(param_1_00 + 0x42) - *(short*)(param_1_00 + 0x40)) %
+                    *(short*)(param_1_00 + 0x38) * *(short*)(param_1_00 + 0x62)), fVar14, fVar16, fVar13, fVar19, fVar21, fVar24,
                 fVar27, RVar4, RVar30);
             }
             local_8 = 0.0f;
             local_c = 0.0f;
             do {
-                sVar1 = *(short*)((int)fVar2 + 0x62);
+                sVar1 = *(short*)(param_1_00 + 0x62);
                 fVar13 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
                 fVar16 = sVar1;
                 fVar16 = (local_10 * (fVar13 + fVar16)) / 0.1f - fVar16;
-                param_1_00 = -sVar1;
-                local_14 = param_1_00;
+                fVar2 = -sVar1;
+                local_14 = fVar2;
                 fVar13 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
-                param_1_00 = (nint)fVar16;
-                if ((param_1_00 <= fVar16) && fVar13 < fVar16) {
-                    param_1_00 = (nint)FhXCall.graphicUiRemapX2.fnptr!(154.0f);
+                fVar2 = fVar16;
+                if ((fVar2 <= fVar16) && fVar13 < fVar16) {
+                    fVar2 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
                 }
                 local_20 = (int)local_c;
                 local_1c = local_20 + 835.0f;
@@ -970,9 +981,9 @@ public unsafe partial class SeymourModule : FhModule {
                 fVar19 = 0.0f;
                 fVar15 = 0.0f;
                 fVar13 = FhXCall.graphicUiRemapY2.fnptr!(50.0f);
-                fVar16 = *(short*)((int)fVar2 + 0x62);
+                fVar16 = *(short*)(param_1_00 + 0x62);
                 fVar14 = FhXCall.graphicUiRemapY2.fnptr!(local_1c);
-                FhXCall.TOMkpShapeXYWHUVC2.fnptr!(0xffffffff, param_1_00, fVar14, fVar16, fVar13, fVar15, fVar19, fVar21, fVar24, 0x80808080, 0x60808080);
+                FhXCall.TOMkpShapeXYWHUVC2.fnptr!(0xffffffff, fVar2, fVar14, fVar16, fVar13, fVar15, fVar19, fVar21, fVar24, 0x80808080, 0x60808080);
                 fVar13 = (int)local_8 * 53.0f + 315.0f;
                 fVar24 = 1788.0f;
                 fVar16 = (int)local_8 * 53.0f + 270.0f;
@@ -980,31 +991,31 @@ public unsafe partial class SeymourModule : FhModule {
                 fVar14 = FhXCall.graphicUiRemapY2.fnptr!(44.0f);
                 fVar15 = FhXCall.graphicUiRemapX2.fnptr!(234.0f);
                 fVar19 = FhXCall.graphicUiRemapY2.fnptr!(local_20 + 838.0f);
-                FhXCall.TOMkpShapeXYWHUVC2.fnptr!(0xffffffff, param_1_00, fVar19, fVar15, fVar14, fVar21, fVar16, fVar24, fVar13, 0x40808080, 0x40808080);
-                sVar1 = *(short*)((int)fVar2 + 0x62);
+                FhXCall.TOMkpShapeXYWHUVC2.fnptr!(0xffffffff, fVar2, fVar19, fVar15, fVar14, fVar21, fVar16, fVar24, fVar13, 0x40808080, 0x40808080);
+                sVar1 = *(short*)(param_1_00 + 0x62);
                 fVar16 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
                 fVar16 = ((fVar16 + (sVar1 * 2)) * local_10) / 0.1f - sVar1;
                 fVar13 = -sVar1;
                 local_14 = fVar13;
                 fVar14 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
                 fVar13 = fVar16;
-                if ((fVar13 <= fVar16) && fVar14 + *(short*)((int)fVar2 + 0x62) < fVar16) {
+                if ((fVar13 <= fVar16) && fVar14 + *(short*)(param_1_00 + 0x62) < fVar16) {
                     fVar16 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
-                    fVar13 = fVar16 + *(short*)((int)fVar2 + 0x62);
+                    fVar13 = fVar16 + *(short*)(param_1_00 + 0x62);
                 }
                 fVar27 = 50.0f;
                 fVar24 = 438.0f;
                 fVar21 = 0.0f;
                 fVar19 = 0.0f;
                 fVar14 = FhXCall.graphicUiRemapY2.fnptr!(50.0f);
-                fVar16 = *(short*)((int)fVar2 + 0x62);
+                fVar16 = *(short*)(param_1_00 + 0x62);
                 fVar15 = FhXCall.graphicUiRemapY2.fnptr!(local_1c);
                 FhXCall.TOMkpShapeXYWHUVC2.fnptr!(0xffffffff, fVar13, fVar15, fVar16, fVar14, fVar19, fVar21, fVar24, fVar27, 0x60808080, 0x60808080);
                 local_10 = local_10 - 0.1f;
                 local_8 = (int)local_8 + 1;
                 local_c = (int)local_c + 0x34;
             } while ((int)local_c < 0x9c);
-            fVar16 = *(float*)((int)fVar2 + 0xe0);
+            fVar16 = *(float*)(param_1_00 + 0xe0);
             if (!float.IsNaN(fVar16) && (0.3f < fVar16) != (fVar16 == 0.3f)) {
                 local_8 = 0.0f;
                 local_1c = 0.0f;
@@ -1027,7 +1038,7 @@ public unsafe partial class SeymourModule : FhModule {
                     fVar21 = fVar16;
                     local_18 = fVar13;
                     fVar27 = FhXCall.graphicUiRemapY2.fnptr!(3.0f);
-                    fVar14 = *(short*)((int)fVar2 + 0x62) * 0.5f;
+                    fVar14 = *(short*)(param_1_00 + 0x62) * 0.5f;
                     fVar17 = FhXCall.graphicUiRemapY2.fnptr!(local_10);
                     fVar18 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
                     FhXCall.DrawWaterWaveShapeC2.fnptr!(fVar18, fVar17, fVar14, fVar27, fVar19, fVar21, fVar20, fVar22, uVar25, uVar28, (uint)uVar31, uVar33);
@@ -1041,10 +1052,10 @@ public unsafe partial class SeymourModule : FhModule {
                     fVar19 = fVar16;
                     local_14 = fVar13;
                     fVar21 = FhXCall.graphicUiRemapY2.fnptr!(3.0f);
-                    fVar14 = *(short*)((int)fVar2 + 0x62) * 0.5f;
+                    fVar14 = *(short*)(param_1_00 + 0x62) * 0.5f;
                     fVar27 = FhXCall.graphicUiRemapY2.fnptr!(local_10);
                     fVar17 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
-                    FhXCall.DrawWaterWaveShapeC2.fnptr!(*(short*)((int)fVar2 + 0x62) * 0.5f + fVar17, fVar27, fVar14, fVar21, fVar13, fVar19, fVar18, fVar20, uVar25, uVar28, (uint)uVar31, uVar33);
+                    FhXCall.DrawWaterWaveShapeC2.fnptr!(*(short*)(param_1_00 + 0x62) * 0.5f + fVar17, fVar27, fVar14, fVar21, fVar13, fVar19, fVar18, fVar20, uVar25, uVar28, (uint)uVar31, uVar33);
                     fVar13 = local_20 * 50.0f;
                     uVar33 = 0x40808080;
                     uVar31 = 0x808080;
@@ -1056,7 +1067,7 @@ public unsafe partial class SeymourModule : FhModule {
                     fVar19 = local_18;
                     local_c = fVar13;
                     fVar21 = FhXCall.graphicUiRemapY2.fnptr!(3.0f);
-                    fVar14 = *(short*)((int)fVar2 + 0x62) * 0.5f;
+                    fVar14 = *(short*)(param_1_00 + 0x62) * 0.5f;
                     fVar27 = FhXCall.graphicUiRemapY2.fnptr!(local_8);
                     fVar17 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
                     FhXCall.DrawWaterWaveShapeC2.fnptr!(fVar17, fVar27, fVar14, fVar21, fVar19, fVar13, fVar18, fVar20, uVar25, uVar28, (uint)uVar31, uVar33);
@@ -1069,10 +1080,10 @@ public unsafe partial class SeymourModule : FhModule {
                     fVar14 = local_14;
                     fVar19 = local_c;
                     fVar21 = FhXCall.graphicUiRemapY2.fnptr!(3.0f);
-                    fVar13 = *(short*)((int)fVar2 + 0x62) * 0.5f;
+                    fVar13 = *(short*)(param_1_00 + 0x62) * 0.5f;
                     fVar27 = FhXCall.graphicUiRemapY2.fnptr!(local_8);
                     fVar17 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
-                    FhXCall.DrawWaterWaveShapeC2.fnptr!(*(short*)((int)fVar2 + 0x62) * 0.5f + fVar17, fVar27, fVar13, fVar21, fVar14, fVar19, fVar18, fVar20, uVar25, uVar28, (uint)uVar31, uVar33);
+                    FhXCall.DrawWaterWaveShapeC2.fnptr!(*(short*)(param_1_00 + 0x62) * 0.5f + fVar17, fVar27, fVar13, fVar21, fVar14, fVar19, fVar18, fVar20, uVar25, uVar28, (uint)uVar31, uVar33);
                     fVar13 = local_24 * 20.0f;
                     uVar33 = 0x40808080;
                     uVar31 = 0x808080;
@@ -1084,10 +1095,10 @@ public unsafe partial class SeymourModule : FhModule {
                     fVar21 = fVar16;
                     local_24 = fVar13;
                     fVar27 = FhXCall.graphicUiRemapY2.fnptr!(3.0f);
-                    fVar14 = *(short*)((int)fVar2 + 0x62) * 0.5f;
+                    fVar14 = *(short*)(param_1_00 + 0x62) * 0.5f;
                     fVar17 = FhXCall.graphicUiRemapY2.fnptr!(local_10);
                     fVar18 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
-                    FhXCall.DrawWaterWaveShapeC2.fnptr!(fVar18 + *(short*)((int)fVar2 + 0x62), fVar17, fVar14, fVar27, fVar19, fVar21, fVar20, fVar22, uVar25, uVar28, (uint)uVar31, uVar33);
+                    FhXCall.DrawWaterWaveShapeC2.fnptr!(fVar18 + *(short*)(param_1_00 + 0x62), fVar17, fVar14, fVar27, fVar19, fVar21, fVar20, fVar22, uVar25, uVar28, (uint)uVar31, uVar33);
                     fVar13 = fVar13 + 210.0f;
                     uVar33 = 0x808080;
                     uVar31 = 0x40808080;
@@ -1097,10 +1108,10 @@ public unsafe partial class SeymourModule : FhModule {
                     fVar17 = 210.0f;
                     local_20 = fVar13;
                     fVar19 = FhXCall.graphicUiRemapY2.fnptr!(3.0f);
-                    fVar14 = *(short*)((int)fVar2 + 0x62) * 0.5f;
+                    fVar14 = *(short*)(param_1_00 + 0x62) * 0.5f;
                     fVar21 = FhXCall.graphicUiRemapY2.fnptr!(local_10);
                     fVar27 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
-                    FhXCall.DrawWaterWaveShapeC2.fnptr!(*(short*)((int)fVar2 + 0x62) * 1.5f + fVar27, fVar21, fVar14, fVar19, fVar13, fVar16, fVar17, fVar18, uVar25, uVar28, (uint)uVar31, uVar33);
+                    FhXCall.DrawWaterWaveShapeC2.fnptr!(*(short*)(param_1_00 + 0x62) * 1.5f + fVar27, fVar21, fVar14, fVar19, fVar13, fVar16, fVar17, fVar18, uVar25, uVar28, (uint)uVar31, uVar33);
                     uVar33 = 0x40808080;
                     uVar31 = 0x808080;
                     uVar28 = 40.0f;
@@ -1110,10 +1121,10 @@ public unsafe partial class SeymourModule : FhModule {
                     fVar13 = local_24;
                     fVar14 = local_c;
                     fVar19 = FhXCall.graphicUiRemapY2.fnptr!(3.0f);
-                    fVar16 = *(short*)((int)fVar2 + 0x62) * 0.5f;
+                    fVar16 = *(short*)(param_1_00 + 0x62) * 0.5f;
                     fVar21 = FhXCall.graphicUiRemapY2.fnptr!(local_8);
                     fVar27 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
-                    FhXCall.DrawWaterWaveShapeC2.fnptr!(fVar27 + *(short*)((int)fVar2 + 0x62), fVar21, fVar16, fVar19, fVar13, fVar14, fVar17, fVar18, uVar25, uVar28, (uint)uVar31, uVar33);
+                    FhXCall.DrawWaterWaveShapeC2.fnptr!(fVar27 + *(short*)(param_1_00 + 0x62), fVar21, fVar16, fVar19, fVar13, fVar14, fVar17, fVar18, uVar25, uVar28, (uint)uVar31, uVar33);
                     uVar33 = 0x808080;
                     uVar31 = 0x40808080;
                     uVar28 = 40.0f;
@@ -1123,60 +1134,60 @@ public unsafe partial class SeymourModule : FhModule {
                     fVar13 = local_20;
                     fVar14 = local_c;
                     fVar19 = FhXCall.graphicUiRemapY2.fnptr!(3.0f);
-                    fVar16 = *(short*)((int)fVar2 + 0x62) * 0.5f;
+                    fVar16 = *(short*)(param_1_00 + 0x62) * 0.5f;
                     fVar21 = FhXCall.graphicUiRemapY2.fnptr!(local_8);
                     fVar27 = FhXCall.graphicUiRemapX2.fnptr!(154.0f);
-                    FhXCall.DrawWaterWaveShapeC2.fnptr!(*(short*)((int)fVar2 + 0x62) * 1.5f + fVar27, fVar21, fVar16, fVar19, fVar13, fVar14, fVar17, fVar18, uVar25, uVar28, (uint)uVar31, uVar33);
+                    FhXCall.DrawWaterWaveShapeC2.fnptr!(*(short*)(param_1_00 + 0x62) * 1.5f + fVar27, fVar21, fVar16, fVar19, fVar13, fVar14, fVar17, fVar18, uVar25, uVar28, (uint)uVar31, uVar33);
                     local_1c = (int)fVar15 + 0x34;
                     local_8 = fVar24;
                 } while ((int)local_1c < 0x9c);
             }
         }
         iVar11 = (short)local_28;
-        iVar10 = *(short*)((int)fVar2 + 0x3a);
-        iVar5 = *(short*)((int)fVar2 + 0x40) / *(short*)((int)fVar2 + 0x38);
+        iVar10 = *(short*)(param_1_00 + 0x3a);
+        iVar5 = *(short*)(param_1_00 + 0x40) / *(short*)(param_1_00 + 0x38);
         fVar16 = FhXCall.graphicUiRemapY2.fnptr!(154.0f);
         fVar13 = FhXCall.graphicUiRemapX2.fnptr!(8.0f);
         fVar14 = FhXCall.graphicUiRemapY2.fnptr!(835.0f);
         fVar15 = FhXCall.graphicUiRemapX2.fnptr!(150.0f);
-        FhXCall.DrawCrossMenuScrollParts.fnptr!(fVar15 + *(short*)((int)fVar2 + 0x62), fVar14, fVar13, fVar16, iVar5, iVar10, iVar11);
-        iVar11 = (int)*(float*)((int)fVar2 + 0x74);
-        iVar10 = (int)*(float*)((int)fVar2 + 0x70);
-        iVar5 = (int)*(float*)((int)fVar2 + 0x6c);
-        iVar6 = (int)*(float*)((int)fVar2 + 0x68);
+        FhXCall.DrawCrossMenuScrollParts.fnptr!(fVar15 + *(short*)(param_1_00 + 0x62), fVar14, fVar13, fVar16, iVar5, iVar10, iVar11);
+        iVar11 = (int)*(float*)(param_1_00 + 0x74);
+        iVar10 = (int)*(float*)(param_1_00 + 0x70);
+        iVar5 = (int)*(float*)(param_1_00 + 0x6c);
+        iVar6 = (int)*(float*)(param_1_00 + 0x68);
         FhXCall.TOMakePktScissor.fnptr!(iVar6, iVar5, iVar10, iVar11);
-        //(**(code**)((int)fVar2 + 0x88))(fVar2);
-        func_addr = Marshal.ReadIntPtr((int)fVar2, 0x88);
-        ((delegate* unmanaged[Cdecl]<void*, void>)func_addr)((void*)(int)fVar2);
-        uVar31 = *(short*)((int)fVar2 + 0x40);
-        local_20 = *(int*)((int)fVar2 + 0x24);
+        //(**(code**)((int)param_1_00 + 0x88))(param_1_00);
+        func_addr = Marshal.ReadIntPtr(param_1_00, 0x88);
+        ((delegate* unmanaged[Cdecl]<void*, void>)func_addr)(param_1);
+        uVar31 = *(short*)(param_1_00 + 0x40);
+        local_20 = *(int*)(param_1_00 + 0x24);
         local_10 = local_20;
         if (uVar31 <= (int)local_20) {
             local_10 = uVar31 < 0 ? 0 : uVar31;
         }
-        uVar31 = *(short*)((int)fVar2 + 0x38) * *(short*)((int)fVar2 + 0x3a) + (int)local_10;
+        uVar31 = *(short*)(param_1_00 + 0x38) * *(short*)(param_1_00 + 0x3a) + (int)local_10;
         if (uVar31 <= (int)local_20) {
             local_20 = uVar31 < 0 ? 0 : uVar31;
         }
         if ((int)local_10 < (int)local_20) {
             do {
-                sVar1 = *(short*)(*(int*)((int)fVar2 + 0x20) + (int)local_10 * 2);
-                uVar31 = FhXCall.TOCheckBtlCommandUse.fnptr!(*(short*)((int)fVar2 + 8), (uint)(int)sVar1);
+                sVar1 = *(short*)(*(int*)(param_1_00 + 0x20) + (int)local_10 * 2);
+                uVar31 = FhXCall.TOCheckBtlCommandUse.fnptr!(*(short*)(param_1_00 + 8), (uint)sVar1);
                 fVar16 = local_10;
                 if ((sVar1 != 0xff) && (uVar31 != -4)) {
-                    local_28 = FhXCall.MsGetComData.fnptr!(*(short*)(*(int*)((int)fVar2 + 0x20) + (int)local_10 * 2), &local_2c);
-                    sVar1 = *(short*)((int)fVar2 + 0x38);
+                    local_28 = FhXCall.MsGetComData.fnptr!(*(short*)(*(int*)(param_1_00 + 0x20) + (int)local_10 * 2), &local_2c);
+                    sVar1 = *(short*)(param_1_00 + 0x38);
                     pbVar7 = local_2c + local_28->name.standard.text_offset;
-                    uVar33 = (uint)(fVar16 == *(short*)((int)fVar2 + 0x42) ? 1 : 0);
-                    local_8 = fVar16 % sVar1 * *(short*)((int)fVar2 + 0x62);
-                    iVar11 = (int)(*(float*)((int)fVar2 + 0x68));
+                    uVar33 = (uint)(fVar16 == *(short*)(param_1_00 + 0x42) ? 1 : 0);
+                    local_8 = fVar16 % sVar1 * *(short*)(param_1_00 + 0x62);
+                    iVar11 = (int)(*(float*)(param_1_00 + 0x68));
                     local_14 = (int)local_8 + iVar11;
                     local_8 = local_14;
-                    fVar13 = FhXCall.graphicUiRemapY2.fnptr!((float)((((int)fVar16 - *(short*)((int)fVar2 + 0x40)) / (int)sVar1) * 0x34));
-                    iVar11 = (int)(fVar13 + *(float*)((int)fVar2 + 0x7c));
+                    fVar13 = FhXCall.graphicUiRemapY2.fnptr!((float)(((int)fVar16 - *(short*)(param_1_00 + 0x40)) / sVar1 * 0x34));
+                    iVar11 = (int)(fVar13 + *(float*)(param_1_00 + 0x7c));
                     local_18 = 0.0f;
-                    if (0 < *(short*)((int)fVar2 + 0x28)) {
-                        local_1c = (int)fVar2 + 0x2c;
+                    if (0 < *(short*)(param_1_00 + 0x28)) {
+                        local_1c = param_1_00 + 0x2c;
                         do {
                             fVar13 = local_18;
                             switch (*(byte*)((int)local_1c + 1)) {
@@ -1194,9 +1205,9 @@ public unsafe partial class SeymourModule : FhModule {
                                     FhXCall.DrawCrossMenuIconXYWHRGBA.fnptr!(fVar21 + local_14, fVar14, fVar19, fVar15, bVar3, bVar23, bVar26, bVar29, bVar32);
                                     break;
                                 case 2:
-                                    local_24 = FhGCall.MsGetSaveItemNum.fnptr!((uint)(int)*(short*)(*(int*)((int)fVar2 + 0x20) + (int)fVar16 * 2));
-                                    if ((0 < (int)local_24) || (*(short*)((int)fVar2 + 0x2a) == 1)) {
-                                        iVar10 = *(short*)((int)fVar2 + 0x62) + (int)local_8;
+                                    local_24 = FhGCall.MsGetSaveItemNum.fnptr!((uint)*(short*)(*(int*)(param_1_00 + 0x20) + (int)fVar16 * 2));
+                                    if ((0 < (int)local_24) || (*(short*)(param_1_00 + 0x2a) == 1)) {
+                                        iVar10 = *(short*)(param_1_00 + 0x62) + (int)local_8;
                                         uVar8 = (uint)local_c & 0xff;
                                         uVar25 = 1.0f;
                                         fVar19 = 0.78f;
@@ -1206,9 +1217,9 @@ public unsafe partial class SeymourModule : FhModule {
                                     }
                                     break;
                                 case 4:
-                                    local_24 = FhXCall.MsGetCommandMP.fnptr!(*(short*)((int)fVar2 + 8), local_28);
-                                    if ((0 < (int)local_24) || (*(short*)((int)fVar2 + 0x2a) == 1)) {
-                                        iVar10 = *(short*)((int)fVar2 + 0x62) + (int)local_8;
+                                    local_24 = FhXCall.MsGetCommandMP.fnptr!(*(short*)(param_1_00 + 8), local_28);
+                                    if ((0 < (int)local_24) || (*(short*)(param_1_00 + 0x2a) == 1)) {
+                                        iVar10 = *(short*)(param_1_00 + 0x62) + (int)local_8;
                                         uVar8 = (uint)local_c & 0xff;
                                         uVar25 = 1.0f;
                                         fVar19 = 0.78f;
@@ -1218,9 +1229,9 @@ public unsafe partial class SeymourModule : FhModule {
                                     }
                                     break;
                                 case 5:
-                                    local_24 = FhXCall.MsGetRamChrHP.fnptr!(*(short*)(*(int*)((int)fVar2 + 0x20) + (int)fVar16 * 2));
-                                    if ((0 < (int)local_24) || (*(short*)((int)fVar2 + 0x2a) == 1)) {
-                                        iVar10 = *(short*)((int)fVar2 + 0x62) + (int)local_8;
+                                    local_24 = FhXCall.MsGetRamChrHP.fnptr!(*(short*)(*(int*)(param_1_00 + 0x20) + (int)fVar16 * 2));
+                                    if ((0 < (int)local_24) || (*(short*)(param_1_00 + 0x2a) == 1)) {
+                                        iVar10 = *(short*)(param_1_00 + 0x62) + (int)local_8;
                                         uVar8 = (uint)local_c & 0xff;
                                         uVar25 = 1.0f;
                                         fVar19 = 0.78f;
@@ -1230,9 +1241,9 @@ public unsafe partial class SeymourModule : FhModule {
                                     }
                                     break;
                                 case 6:
-                                    local_24 = FhXCall.MsGetRamChrMP.fnptr!(*(short*)(*(int*)((int)fVar2 + 0x20) + (int)fVar16 * 2));
-                                    if ((0 < (int)local_24) || (*(short*)((int)fVar2 + 0x2a) == 1)) {
-                                        iVar10 = *(short*)((int)fVar2 + 0x62) + (int)local_8;
+                                    local_24 = FhXCall.MsGetRamChrMP.fnptr!(*(short*)(*(int*)(param_1_00 + 0x20) + (int)fVar16 * 2));
+                                    if ((0 < (int)local_24) || (*(short*)(param_1_00 + 0x2a) == 1)) {
+                                        iVar10 = *(short*)(param_1_00 + 0x62) + (int)local_8;
                                         uVar8 = (uint)local_c & 0xff;
                                         uVar25 = 1.0f;
                                         fVar19 = 0.78f;
@@ -1242,7 +1253,7 @@ public unsafe partial class SeymourModule : FhModule {
                                     }
                                     break;
                                 case 7:
-                                    pSVar9 = FhXCall.MsGetSaveWeapon.fnptr!((uint)(int)*(short*)(*(int*)((int)fVar2 + 0x20) + (int)fVar16 * 2), (nint)(&local_2c));
+                                    pSVar9 = FhXCall.MsGetSaveWeapon.fnptr!((uint)*(short*)(*(int*)(param_1_00 + 0x20) + (int)fVar16 * 2), (nint)(&local_2c));
                                     local_24 = iVar11;
                                     bVar32 = 0x80;
                                     bVar29 = 0x80;
@@ -1280,15 +1291,15 @@ public unsafe partial class SeymourModule : FhModule {
                                 case 0x10:
                                     local_c = (uVar31 < 0 ? 1.0f : 0.0f);
                                     iVar10 = 0;
-                                    if (*(int*)((int)fVar2 + 0xe4) == 0) {
-                                        FhXCall.FUN_00504ba0.fnptr!(pbVar7, (float)(*(short*)((int)fVar2 + 0x62) * 0.5 + local_14), iVar11,
-                                        *(short*)((int)fVar2 + 0x66), (byte)(uVar31 < 0 ? 1 : 0), 0.78f, (uint)1.0f, 1, (int)uVar33, 0);
+                                    if (*(int*)(param_1_00 + 0xe4) == 0) {
+                                        FhXCall.FUN_00504ba0.fnptr!(pbVar7, (float)(*(short*)(param_1_00 + 0x62) * 0.5 + local_14), iVar11,
+                                        *(short*)(param_1_00 + 0x66), (byte)(uVar31 < 0 ? 1 : 0), 0.78f, (uint)1.0f, 1, (int)uVar33, 0);
                                     }
                                     else {
                                         iVar5 = 0;
                                         uVar25 = 1.0f;
                                         fVar24 = 0.78f;
-                                        fVar14 = *(short*)((int)fVar2 + 0x66);
+                                        fVar14 = *(short*)(param_1_00 + 0x66);
                                         fVar15 = iVar11;
                                         fVar19 = local_c;
                                         uVar8 = uVar33;
@@ -1300,7 +1311,7 @@ public unsafe partial class SeymourModule : FhModule {
                             }
                             local_1c = (int)local_1c + 2;
                             local_18 = (int)fVar13 + 1;
-                        } while ((int)local_18 < *(short*)((int)fVar2 + 0x28));
+                        } while ((int)local_18 < *(short*)(param_1_00 + 0x28));
                     }
                 }
                 local_10 = (int)local_10 + 1;
@@ -1309,7 +1320,9 @@ public unsafe partial class SeymourModule : FhModule {
         return 0;
     }
 
-    // Gear Ability Preview in Shops
+    /// <summary>
+    ///     Shows Seymour's equipment's abilities in the shop.
+    /// </summary>
     void h_FUN_004d8620(void* param_1, int param_2) {
         void* pvVar1;
         Equipment* pSVar2;
