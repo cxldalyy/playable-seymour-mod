@@ -115,7 +115,7 @@ public unsafe partial class SeymourModule : FhModule {
     /// </summary>
     byte h_AtelPushMember() {
         byte bVar1;
-        SaveData* pSVar2;
+        FFX.SaveData* pSVar2;
         uint uVar3;
         byte* puVar4;
         uint* puVar5;
@@ -162,7 +162,7 @@ public unsafe partial class SeymourModule : FhModule {
     byte h_AtelPopMember() {
         byte bVar1;
         byte bVar2;
-        SaveData* pSVar3;
+        FFX.SaveData* pSVar3;
         byte bVar4;
         byte bVar5;
         int iVar6;

@@ -53,7 +53,7 @@ public unsafe partial class SeymourModule : FhModule {
         Span<ushort> list_span;
         int new_length;
 
-        if (window_type == BtlWindowType.Summon) {
+        if (window_type == BtlWindowType.SUMMON) {
             original_list = FhXCall.TOGetSaveWindow.chain_from(h_TOGetSaveWindow).fnptr!(chr_id, window_type, out_length);
             list_span = new(original_list, *out_length);
             if (chr_id != 7) { // Remove Anima from Summon/Grand Summon until obtained at Baaj
