@@ -1,61 +1,56 @@
-This mod features modded files to be used in conjunction with [Fahrenheit](https://github.com/fahrenheit-crew/fahrenheit)'s External File Loader (EFL) to improve Seymour's integration and stability in the Final Fantasy X HD Remaster.
-
-### You must own or obtain a legal copy of Final Fantasy X/X-2 HD Remaster.
-
-### This mod must be played for the first time on a brand new save file. Loading pre-existing saves from before this mods installation can lead to issues like Seymour not being playable on those files.
+A Final Fantasy X HD Remaster mod that adds Seymour as a genuine, fully-fledged eighth party member.
 
 # Prerequisites:
 This mod entirely depends on the following works:
-- [VBF Browser](https://www.nexusmods.com/finalfantasy12/mods/3)
-- [xDelta3](https://github.com/jmacd/xdelta-gpl)
-- [Fahrenheit](https://github.com/fahrenheit-crew/fahrenheit) v1.0.0-alpha12
-- [custom-character](https://github.com/Rurusachi/custom-character)
+- [Fahrenheit](https://github.com/fahrenheit-crew/fahrenheit) v1.0.0
+- [custom-character](https://github.com/Rurusachi/custom-character) (which comes packaged with this mod)
+- [Requiem Fix](https://www.nexusmods.com/finalfantasyxx2hdremaster/mods/266)
 
-# Installation:
-For the sake of conserving disk space, extract only the following files from the `FFX_Data` folder:
-```
-menu/abmap/dat00/D3D11/lines
-menu/abmap/dat12/D3D11/lines
-menu/D3D11/face_ply
-menu_{your_game_lang}/D3D11/icon (e.g. English = menu_us/D3D11/icon)
-```
-- Extract your original, unmodified `ffx_ps2` folder from `FFX_Data.vbf` using the [VBF Browser](https://www.nexusmods.com/finalfantasy12/mods/3).
-- Place the extracted `FFX_Data` and `ffx_ps2` folders into the `\original` folder within this release.
-- Run "apply_mods.bat".
-- This will convert the .xdelta patches in `\patches` into the required files ready for EFL use.
-- Copy the new files you patched in `efl\x` into the `mods\playable-seymour\efl\x` folder inside the release. You can now also delete the entire `efl files` folder.
-- Finally, copy the entire `mods` folder from the release into your Fahrenheit folder.
-- Done! Now you can launch the game through Fahrenheit and enjoy the story of Spira with Seymour permanently by your side!
+# Installation
+- Grab the latest release of Fahrenheit and launch the Mod Manager.
+- Under "Mods", select "Install Mod" and select this mod's .zip.
+- Simply enable the mod in the Mod Manager and you're good to go!
 
-(Once the installation is completed, you can also delete the `FFX_Data` and `ffx_ps2` folders from the `\original` folder to conserve disk space.)
+> [!IMPORTANT]
+> This mod is best experienced on a brand new save file. Do not attempt to load previous saves prior to this mod's installation and expect things to function perfectly. Many things may not work as intended.
 
 # Features
-This mod makes Seymour his own, standalone, 8th party member. 
-- Access to the Sphere Grid (though he doesn't *currently* have his own path) - Special thanks to Rurusachi!
-- His own Weapons and Armors, called "Scepters" and "Circlets" respectively, from shops and enemy drops
-- A brand new Overdrive alongside Requiem
-- His own Celestial "Neptune" Crest/Sigil, and also weapon
-- ...& more!
+As a party member, Seymour now has:
+- Access to the Sphere Grid (big thanks to Rurusachi for all the work to make this possible!)
+- His own Weapons and Armors, called "Scepters" and "Circlets" respectively, which can be bought from shops and received from enemy loot
+- A second Overdrive alongside Requiem
+- His own Celestial "Neptune" Crest, Sigil, weapon, and cutscene
+- In-battle voicelines and quotes
+- New animations
+- ...& more.
 
-Naturally, Seymour is capable of wielding both black and white magic, following Lulu's path on both Standard and Expert Sphere Grids by default. With this in mind, his base stats are slightly adjusted compared to the vanilla game, so he and Lulu can both be powerful black mages respectively and not *completely* overpower one or another.
+Seymour joins the party immediately following the events of Operation Mi'ihen, all the way until the very end of the game. The story itself is completely unchanged.
 
-# Summoning
-Seymour comes with a second Overdrive alongside Requiem - the ability to summon Anima (and only Anima) immediately after he's recruited following his appearance in the second Sinspawn Gui battle (though she's not able to be summoned for that particular battle).
+# Balance
+Naturally, Seymour wields both Black and White Magic, starting on Lulu's path on both the Standard and Expert Sphere Grids. His base stats have been rebalanced so that he and Lulu can complement each other, as opposed to making one or the other completely obsolete.
+
+Seymour comes with a second Overdrive alongside Requiem - the ability to summon Anima (and only Anima) immediately after he's recruited. As a result, Anima can now appear in places she never would normally be able to (in particular, bosses up until Sin's Fins). To accommodate this:
+
 - Requiem and Anima have both been rebalanced, with Requiem now being far more powerful, and Anima's stats being slightly less overpowered early on (given that she joins the party much earlier), making it a genuine strategic decision to choose between the two for an Overdrive.
-- Anima's stats now scale with Seymour's stats instead of Yuna's. Be sure to level him on the Sphere Grid if you want Anima to grow in strength. Yuna and the other Aeons remain untouched, and scale as usual according to her stats.
-- Despite Seymour being able to summon Anima as soon as he is recruited, Yuna retains base game behaviour and cannot summon her until the Baaj Temple sidequest is completed. If the player doesn't complete it, Seymour remains the only character able to summon her. Once the sidequest is cleared, both Yuna and Seymour can summon Anima as usual, but her stats still only scale off of Seymour's.
 
-# Additional Improvements:
-Optional, but recommended additions that improve quality of life:
-- My [Requiem Fix](https://www.nexusmods.com/finalfantasyxx2hdremaster/mods/266) to fix Seymour's Overdrive Requiem's camera angling in battles outside of the Sinspawn Gui encounter.
+- Anima's stats now scale with Seymour's stats instead of Yuna's. Be sure to level him on the Sphere Grid if you want Anima to grow in strength. Yuna and all other Aeons remain untouched, and scale as usual according to her stats.
 
-# Final Notes:
-The mod is still a work in progress. There are still things to be addressed (namely abilities that cause softlocks), but the mod in its current state is entirely playable, start to finish. Of course, if you find any bugs, please raise an issue here.
+- Despite Seymour being able to summon Anima as soon as he is recruited, Yuna retains base game behaviour and cannot summon her until the Baaj Temple sidequest is completed. If the player doesn't complete it, Seymour remains the only character able to summon her. Once the sidequest is cleared, both Yuna and Seymour can summon Anima, but her stats will still only scale off of Seymour's.
 
-# Made possible thanks to:
-- **[VBF Browser](https://www.nexusmods.com/finalfantasy12/mods/3):** Topher, ffgriever and Vaan
+# Known Issues
+- Equipment names are not translated for other languages yet.
+- Certain abilities (when used by Seymour specifically) cause the game to softlock. As a result, the offending abilities have been disabled for Seymour until the softlocks are resolved.
+- In-battle voicelines and quotes use Seymour's boss voicelines, which have heavy voice filters over them.
+
+# Special Thanks:
 - **[Fahrenheit](https://github.com/fahrenheit-crew/fahrenheit):** The Fahrenheit Crew
 - **[custom-character](https://github.com/Rurusachi/custom-character):** Rurusachi, for the Sphere Grid work included in this mod to feature Seymour on the grid.
+- **[FFXDataParser](https://github.com/Karifean/FFXDataParser):** Karifean
+- **[VBF Browser](https://www.nexusmods.com/finalfantasy12/mods/3):** Topher, ffgriever and Vaan
 - **[xDelta3](https://github.com/jmacd/xdelta-gpl):** Joshua MacDonald
+- Piko, for helping create some new in-game cutscenes featuring Seymour.
+- And the rest of the [Cid's Salvage Ship](https://discord.gg/AGx2grw9nD) Discord server. 
 
 This mod would not have been possible without all of these incredible people listed above and their hard work. All credit goes to them.
+
+Feel free to join us in the Cid's Salvage Ship Discord server that supports Fahrenheit and related efforts. If you experience any problems with Fahrenheit, or this mod, that's the place to be!
