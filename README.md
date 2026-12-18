@@ -7,6 +7,11 @@ This mod entirely depends on the following works:
 - [Requiem Fix](https://www.nexusmods.com/finalfantasyxx2hdremaster/mods/266)
 
 # Installation
+### EFL Files
+- Using the [VBF Browser](https://www.nexusmods.com/finalfantasy12/mods/3), extract the `FFX_Data` and `ffx_ps2` folder from `{YOUR_STEAM_LIBRARY}\FINAL FANTASY FFX&FFX-2 HD Remaster\data\FFX_Data.vbf` and place them in the `efl files\original` folder included within the latest release.
+- Simply run `apply_mods.bat`. This will create the necessary files for this mod, which will be stored under the `efl files\efl\x` folder, ready to be copied and pasted straight into your mod directory.
+
+### Main
 - Grab the latest release of Fahrenheit and launch the Mod Manager.
 - Under "Mods", select "Install Mod" and select this mod's .zip.
 - Simply enable the mod in the Mod Manager and you're good to go!
