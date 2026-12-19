@@ -1351,7 +1351,7 @@ public unsafe partial class SeymourModule : FhModule {
         if (7 < DAT_0146aba0) {
             return;
         }
-        pvVar1 = TkMn2GetExcelData.fnptr!(*p_DAT_0146ab1c, (ExcelDataFile*)p_DAT_0146aba8);
+        pvVar1 = TkMn2GetExcelData.fnptr!(*p_DAT_0146ab1c, (ExcelDataFile*)*p_DAT_0146aba8);
         if (param_2 == 0) {
             pSVar2 = FhXCall.MsGetSaveWeapon.fnptr!(p_TkMenuItemData_ARRAY_01597770[*(short*)(param_1_00 + 0x48)].item_id, (nint)(&local_10));
         }

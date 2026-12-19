@@ -409,7 +409,7 @@ public unsafe partial class SeymourModule : FhModule {
                 }
                 if (inv_idx != 0xff) {
                     gear = FhXCall.MsGetSaveWeapon.fnptr!(inv_idx, 0x0);
-                    gear->flags = (byte)(gear->flags ^ (enable ? 1 : 0 * 2 ^ gear->flags) & 2);
+                    gear->flags = (byte)(gear->flags ^ ((enable ? 1 : 0) * 2 ^ gear->flags) & 2);
                 }
                 type = type + 1;
             } while (type < 2);
