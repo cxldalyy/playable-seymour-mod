@@ -206,7 +206,7 @@ public unsafe partial class SeymourModule : FhModule {
         if (!has_allocated_gear_names) {
             allocate_gear_names();
         }
-        
+
         if (owner != 7) {
             return FhXCall.MsWeaponName.chain_from(h_MsWeaponName).fnptr!(name_id, owner, simplified, out_model_id);
         }
