@@ -2,7 +2,7 @@ A Final Fantasy X HD Remaster mod that adds Seymour as a genuine, fully-fledged 
 
 # Prerequisites:
 This mod entirely depends on the following works:
-- [Fahrenheit](https://github.com/fahrenheit-crew/fahrenheit) v1.0.0
+- [Fahrenheit](https://github.com/fahrenheit-crew/fahrenheit) v1.1.0
 - [custom-character](https://github.com/Rurusachi/custom-character) (which comes packaged with this mod)
 - [Requiem Fix](https://www.nexusmods.com/finalfantasyxx2hdremaster/mods/266)
 

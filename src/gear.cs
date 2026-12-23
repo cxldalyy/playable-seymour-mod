@@ -178,6 +178,8 @@ public unsafe partial class SeymourModule : FhModule {
         "-",                   // Dummy?
     ];
 
+    private static bool has_allocated_gear_names = false;
+
     private int* p_DAT_0146a62c    => FhUtil.ptr_at<int>(0x0146A62C);
     private int* p_DAT_0146a630    => FhUtil.ptr_at<int>(0x0146A630);
     private int* p_TKMenuFaceRatio => FhUtil.ptr_at<int>(0x01FCC3C8);
@@ -201,6 +203,10 @@ public unsafe partial class SeymourModule : FhModule {
     ///     Assigns Seymour's gear unique names.
     /// </summary>
     byte* h_MsWeaponName(ushort name_id, byte owner, [MarshalAs(UnmanagedType.Bool)] bool simplified, ushort* out_model_id) {
+        if (!has_allocated_gear_names) {
+            allocate_gear_names();
+        }
+        
         if (owner != 7) {
             return FhXCall.MsWeaponName.chain_from(h_MsWeaponName).fnptr!(name_id, owner, simplified, out_model_id);
         }
@@ -217,6 +223,21 @@ public unsafe partial class SeymourModule : FhModule {
             return FhXCall.MsWeaponName.chain_from(h_MsWeaponName).fnptr!(name_id, owner, simplified, out_model_id);
         }
         return (byte*)seymour_gear_names[gearid];
+    }
+
+    /// <summary>
+    ///     Allocate Seymour's gear names.
+    /// </summary>
+    void allocate_gear_names() {
+        // TODO: Remove the IMPLICIT_CJK_EXTENSION flag once names are fully translated
+        for (int i = 0; i < seymour_gear_names.Length; i++) {
+            ReadOnlySpan<byte> gear_name_utf8 = Encoding.UTF8.GetBytes(_seymour_gear_names[i]);
+            int gear_name_len = FhEncoding.compute_encode_buffer_size(gear_name_utf8, flags: FhEncodingFlags.IMPLICIT_CJK_EXTENSION);
+            void* name_ptr = NativeMemory.AllocZeroed((nuint)gear_name_len + 1);
+            _ = FhEncoding.encode(gear_name_utf8, new(name_ptr, gear_name_len), flags: FhEncodingFlags.IMPLICIT_CJK_EXTENSION);
+            seymour_gear_names[i] = (nint)name_ptr;
+        }
+        has_allocated_gear_names = true;
     }
 
     /// <summary>
